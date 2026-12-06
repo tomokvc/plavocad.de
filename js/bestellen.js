@@ -25,7 +25,7 @@
     if (!r.exOk && chk('o-ex')) { $('#o-ex').checked = false; r = pcBestellung(eingabe(), C, j); }
     $('#o-ex').disabled = !r.exOk;
     last = r;
-    $('#o-fl-p').textContent = t === 'haus' ? (r.pkg ? 'im Paket' : '+ ' + pcKurz(P.flaechenHaus)) : '+ ' + pcKurz(P.flaechen) + ' je WE';
+    $('#o-fl-p').textContent = t === 'haus' ? (r.pkg ? 'im Paket' : '+ ' + pcKurz(P.flaechenHaus)) : t === 'wohnung' ? 'inkl. · ohne − ' + pcKurz(P.flaechen) : '+ ' + pcKurz(P.flaechen) + ' je WE';
     $('#sum-typ').textContent = TYPN[t];
     $('#sum-lines').innerHTML = r.L.map(([l, a]) => '<li class="flex justify-between gap-3"><span class="text-ink2">' + l + '</span><span class="whitespace-nowrap' + (a < 0 ? ' text-ok' : '') + '">' + pcEur(a) + '</span></li>').join('') +
       '<li class="flex justify-between gap-3"><span class="text-ink2">' + (r.moebliert ? 'Möbliert' : 'Ohne Möbel') + '</span><span class="text-muted">inkl.</span></li>';
