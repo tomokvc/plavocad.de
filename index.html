@@ -19,6 +19,7 @@
 <meta property="og:locale" content="de_DE">
 <link rel="stylesheet" href="css/fonts.css?v=2ceb729d">
 <link rel="stylesheet" href="css/plavocad.css?v=8b5b3457">
+<link rel="stylesheet" href="css/beispiel.css?v=795fe643">
 </head>
 <body>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-sheet focus:px-3 focus:py-2 focus:border focus:border-ink">Zum Inhalt springen</a>
@@ -37,6 +38,15 @@
 </header>
 
 <main id="main" class="grid-bg">
+
+<!-- Startaktion: gut sichtbar für alle, die vom Brief kommen -->
+<div class="ak-bar" data-ak-box>
+  <a class="wrap flex flex-wrap items-center gap-x-4 gap-y-1.5 py-3" href="bestellen.html">
+    <span class="tag border-warn text-warn shrink-0">Startaktion bis <span data-ak="bis">31.01.</span></span>
+    <span class="text-[.98rem] text-ink"><b>Ihr erster Grundriss mit Wohnfläche ist kostenlos.</b> <span class="text-ink2">Für die ersten <span data-ak="gesamt">10</span> Maklerbüros, noch <span data-ak="frei">10</span> frei.</span></span>
+    <span class="ak-cta sm:ml-auto">Jetzt einlösen →</span>
+  </a>
+</div>
 
 <!-- ============ 01 · WORUM ES GEHT ============ -->
 <section class="wrap pt-8 pb-12 lg:pt-14 lg:pb-16 grid lg:grid-cols-12 gap-x-10 gap-y-7 items-center" aria-labelledby="h1">
@@ -155,20 +165,29 @@
 <!-- ============ 04 · BEISPIEL ============ -->
 <section class="wrap pb-14 lg:pb-20 scroll-mt-24" id="beispiel" aria-labelledby="h-bsp">
   <div class="grid lg:grid-cols-12 gap-4 items-end mb-6">
-    <div class="lg:col-span-7"><p class="eyebrow mb-3 flex items-center gap-3"><span class="border border-ink px-1.5 py-0.5 text-ink">04</span>Beispiel</p><h2 id="h-bsp" class="h-sec">Auch aus einer Handskizze</h2></div>
-    <p class="lg:col-span-5 text-ink2">Es muss kein Plan aus der Bauakte sein. Eine Skizze mit Maßen reicht.</p>
+    <div class="lg:col-span-7"><p class="eyebrow mb-3 flex items-center gap-3"><span class="border border-ink px-1.5 py-0.5 text-ink">04</span>Beispiel</p><h2 id="h-bsp" class="h-sec">Eine echte Wohnung</h2></div>
+    <p class="lg:col-span-5 text-ink2">1-Zimmer-Wohnung in Berlin, so wie sie geliefert wurde. Schalten Sie die Möbel aus oder sehen Sie sie in 3D.</p>
   </div>
-  <div class="card grid lg:grid-cols-[minmax(0,1fr)_280px]">
-    <div class="p-4 sm:p-6 lg:border-r border-ink grid grid-cols-2 gap-3 sm:gap-4">
-      <figure><img src="img/ref/b2-hand.jpg?v=5fca0c37" alt="Vorher: Handzeichnung eines Obergeschosses im Maßstab 1:50" width="1200" height="1527" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Vorher · Handzeichnung</figcaption></figure>
-      <figure><img src="img/ref/b2-expose.jpg?v=f03f2f6f" alt="Nachher: dasselbe Obergeschoss als möblierter Grundriss mit Flächen" width="1200" height="1749" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Nachher · Grundriss</figcaption></figure>
+  <div class="card grid bx-g300" data-bx data-mode="expose">
+    <div class="lg:border-r border-ink min-w-0 p-3 sm:p-5">
+      <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Ansicht">
+        <button type="button" class="bx-sw" data-sw="moebel" aria-pressed="true"><span class="bx-box" aria-hidden="true"></span>Möbel</button>
+        <button type="button" class="bx-sw" data-toggle="3d" aria-pressed="false"><span class="bx-box" aria-hidden="true"></span>3D</button>
+      </div>
+      <div class="bx-stage border border-rule max-w-[560px] mx-auto">
+        <img data-layer="boeden" src="img/bsp/boeden.webp?v=b2ba4fef" alt="" width="1600" height="1654" loading="lazy">
+        <img data-layer="moebel" src="img/bsp/moebel.webp?v=5016756e" alt="" width="1600" height="1654" loading="lazy">
+        <img data-layer="waende" src="img/bsp/waende.webp?v=a0df6581" alt="Grundriss der Beispielwohnung in Berlin: Wohnen/Schlafen, Küche, Bad, Flur und Loggia" width="1600" height="1654" loading="lazy">
+        <img data-layer="namen" src="img/bsp/namen.webp?v=48838bae" alt="" width="1600" height="1654" loading="lazy">
+        <div class="bx-3d"><img src="img/bsp/3d-1.webp?v=f32db488" alt="3D-Ansicht der Beispielwohnung von oben, möbliert" width="1176" height="1112" loading="lazy"></div>
+      </div>
     </div>
     <dl class="grid grid-cols-2 lg:grid-cols-1 content-start text-[.9rem] border-t lg:border-t-0 border-ink">
-      <div class="p-4 border-b border-rule"><dt class="lbl">Vorlage</dt><dd class="font-mono mt-1">Handzeichnung (Übung aus dem Studium)</dd></div>
-      <div class="p-4 border-b border-rule"><dt class="lbl">Ergebnis</dt><dd class="font-mono mt-1">Obergeschoss, möbliert</dd></div>
-      <div class="p-4 border-b border-rule"><dt class="lbl">Fläche</dt><dd class="font-mono mt-1">59,46 m²</dd></div>
-      <div class="p-4 border-b border-rule"><dt class="lbl">Ganzes Haus</dt><dd class="font-mono mt-1">bis 3 Ebenen <span data-p="hausPaket">69</span> €</dd></div>
-      <div class="p-4 col-span-2 lg:col-span-1"><a class="font-mono text-[.84rem] text-blue underline underline-offset-4" href="referenzen.html">Alle Beispiele ansehen →</a></div>
+      <div class="p-4 border-b border-rule"><dt class="lbl">Objekt</dt><dd class="font-mono mt-1">Beispielwohnung, Berlin</dd></div>
+      <div class="p-4 border-b border-rule"><dt class="lbl">Wohnfläche</dt><dd class="font-mono mt-1">30,22 m²</dd></div>
+      <div class="p-4 border-b border-rule col-span-2 lg:col-span-1"><dt class="lbl">Geliefert</dt><dd class="font-mono mt-1">Exposé-Grundriss, bemaßter Plan, Flächen, 3 × 3D</dd></div>
+      <div class="p-4 border-b border-rule col-span-2 lg:col-span-1"><dt class="lbl">Preis</dt><dd class="font-mono mt-1"><span data-bx-sum>60</span> € <span class="text-muted">(mit Flächen und 3D)</span></dd></div>
+      <div class="p-4 col-span-2 lg:col-span-1"><a class="font-mono text-[.84rem] text-blue underline underline-offset-4" href="beispiel.html">Ganzes Beispiel ansehen →</a></div>
     </dl>
   </div>
 </section>
@@ -206,7 +225,7 @@
 <footer class="border-t border-ink bg-sheet pb-24 lg:pb-0">
   <div class="wrap py-10 grid gap-8 md:grid-cols-12">
     <div class="md:col-span-4 flex flex-col gap-3"><a class="flogo self-start" href="index.html" aria-label="PlavoCAD – Startseite"><svg class="lg-p" viewBox="0 0 470 148" aria-hidden="true" focusable="false"><rect style="fill:var(--sheet)" x="0" y="0" width="470" height="148"/><rect x="0" y="0" width="108" height="108" fill="#2458e8"/><path d="M6.5 70 V6.5 H24 C34 6.5 36.5 12 36.5 22.25 C36.5 32.5 34 38 24 38 H6.5" transform="translate(33.4 20.5) scale(0.957)" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/><text x="122" y="17" style="fill:var(--muted);font-family: var(--mono); font-weight: 500; font-size: 8.5px" letter-spacing="1.1">PLANVERFASSER</text><g transform="translate(122 36) scale(1.15)"><path style="stroke:var(--ink)" d="M6.5 70 V6.5 H24 C34 6.5 36.5 12 36.5 22.25 C36.5 32.5 34 38 24 38 H6.5" transform="translate(0.00 0) scale(0.72)" fill="none" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/><path style="stroke:var(--ink)" d="M6.5 0 V63.5 H34" transform="translate(34.56 0) scale(0.72)" fill="none" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/><path style="stroke:var(--ink)" d="M6 70 L18.5 6.5 H25.5 L38 70 M11.5 48 H32.5" transform="translate(64.80 0) scale(0.72)" fill="none" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/><path style="stroke:var(--ink)" d="M6 0 L18.5 63.5 H25.5 L38 0" transform="translate(102.24 0) scale(0.72)" fill="none" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/><path style="stroke:var(--ink)" d="M6.5 19 A12.5 12.5 0 0 1 19 6.5 H23 A12.5 12.5 0 0 1 35.5 19 V51 A12.5 12.5 0 0 1 23 63.5 H19 A12.5 12.5 0 0 1 6.5 51 Z" transform="translate(139.68 0) scale(0.72)" fill="none" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/><path style="stroke:var(--blue)" d="M39 6.5 H19 A12.5 12.5 0 0 0 6.5 19 V51 A12.5 12.5 0 0 0 19 63.5 H39" transform="translate(175.68 0) scale(0.72)" fill="none" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/><path style="stroke:var(--blue)" d="M6 70 L18.5 6.5 H25.5 L38 70 M11.5 48 H32.5" transform="translate(209.52 0) scale(0.72)" fill="none" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/><path style="stroke:var(--blue)" d="M6.5 6.5 H23 A12.5 12.5 0 0 1 35.5 19 V51 A12.5 12.5 0 0 1 23 63.5 H6.5 Z" transform="translate(246.96 0) scale(0.72)" fill="none" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="6"/></g><path style="stroke:var(--ink)" d="M108 0 V148 M0 108 H470 M108 0 V108 M250 108 V148 M372 108 V148" fill="none" stroke-width="1.2"/><text x="8" y="121" style="fill:var(--muted);font-family: var(--mono); font-weight: 500; font-size: 8.5px" letter-spacing="1.1">MASSSTAB</text><text x="8" y="139" style="fill:var(--ink);font-family: var(--mono); font-weight: 500; font-size: 12px" letter-spacing="0.6">1:100</text><text x="118" y="121" style="fill:var(--muted);font-family: var(--mono); font-weight: 500; font-size: 8.5px" letter-spacing="1.1">INHALT</text><text x="118" y="139" style="fill:var(--ink);font-family: var(--mono); font-weight: 500; font-size: 11px" letter-spacing="0.6">BESTAND · EXPOSÉ</text><text x="260" y="121" style="fill:var(--muted);font-family: var(--mono); font-weight: 500; font-size: 8.5px" letter-spacing="1.1">GEZEICHNET</text><text x="260" y="139" style="fill:var(--ink);font-family: var(--mono); font-weight: 500; font-size: 11px" letter-spacing="0.6">T. KOVAČEVIĆ</text><text x="382" y="121" style="fill:var(--muted);font-family: var(--mono); font-weight: 500; font-size: 8.5px" letter-spacing="1.1">BLATT</text><text x="382" y="139" style="fill:var(--blue);font-family: var(--mono); font-weight: 500; font-size: 12px" letter-spacing="0.6">01</text><rect style="stroke:var(--ink)" x="1.5" y="1.5" width="467" height="145" fill="none" stroke-width="3"/></svg></a><p class="text-sm text-ink2 max-w-[36ch]">Grundrisse für Exposé und Bestand. Für Makler und Hausverwaltungen in Berlin und Brandenburg.</p></div>
-    <div class="md:col-span-3 flex flex-col gap-1.5 text-[.92rem]"><span class="lbl mb-1">Kontakt</span><span>Tomo Kovačević</span><a class="hover:text-blue" href="tel:+491723136117">0172 313 61 17</a><a class="hover:text-blue" href="mailto:kontakt@plavocad.de">kontakt@plavocad.de</a></div>
+    <div class="md:col-span-3 flex flex-col gap-1.5 text-[.92rem]"><span class="lbl mb-1">Kontakt</span><span>Tomo Kovačević</span><a class="hover:text-blue" href="tel:+491723136117">0172 313 61 17</a><a class="hover:text-blue" href="mailto:kontakt@plavocad.de">kontakt@plavocad.de</a><a class="hover:text-blue" href="https://www.instagram.com/plavocad.de/" rel="noopener" target="_blank">Instagram <span class="font-mono text-[.8rem] text-muted">@plavocad.de ↗</span></a></div>
     <div class="md:col-span-2 flex flex-col gap-1.5 text-[.92rem]"><span class="lbl mb-1">Seiten</span><a class="hover:text-blue" href="index.html">Startseite</a><a class="hover:text-blue" href="bestellen.html">Bestellen</a><a class="hover:text-blue" href="hausverwaltungen.html">Hausverwaltungen</a><a class="hover:text-blue" href="referenzen.html">Beispiele</a><a class="hover:text-blue" href="ueber-mich.html">Über mich</a></div>
     <div class="md:col-span-3 flex flex-col gap-1.5 text-[.92rem]"><span class="lbl mb-1">Rechtliches</span><a class="hover:text-blue" href="impressum.html">Impressum</a><a class="hover:text-blue" href="datenschutz.html">Datenschutz</a><a class="hover:text-blue" href="agb.html">AGB</a><span class="text-muted text-sm mt-2">Kleinunternehmer nach § 19 UStG</span></div>
   </div>
@@ -215,8 +234,8 @@
     <dl class="pk grid grid-cols-2 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,.8fr)] gap-px bg-ink border-2 border-ink lg:min-w-[620px]" aria-label="Plankopf dieser Seite">
       <div class="bg-sheet px-3.5 py-2.5"><dt class="lbl">Objekt</dt><dd class="font-mono text-[.86rem] mt-0.5">plavocad.de</dd></div>
       <div class="bg-sheet px-3.5 py-2.5"><dt class="lbl">Inhalt</dt><dd class="font-mono text-[.86rem] mt-0.5">Startseite</dd></div>
-      <div class="bg-sheet px-3.5 py-2.5"><dt class="lbl">Stand</dt><dd class="font-mono text-[.86rem] mt-0.5">18.11.2026</dd></div>
-      <div class="bg-sheet px-3.5 py-2.5"><dt class="lbl">Blatt</dt><dd class="font-mono text-[.86rem] mt-0.5 text-blue">01 / 08</dd></div>
+      <div class="bg-sheet px-3.5 py-2.5"><dt class="lbl">Stand</dt><dd class="font-mono text-[.86rem] mt-0.5">06.12.2026</dd></div>
+      <div class="bg-sheet px-3.5 py-2.5"><dt class="lbl">Blatt</dt><dd class="font-mono text-[.86rem] mt-0.5 text-blue">01 / 09</dd></div>
     </dl>
   </div>
 </footer>
@@ -226,7 +245,8 @@
   <a class="btn-primary !min-h-[52px] w-full !justify-between font-display uppercase tracking-[.06em] text-[1.1rem]" href="bestellen.html"><span>Grundriss bestellen</span><span class="font-mono" aria-hidden="true">→</span></a>
 </div>
 <script src="js/preise.js?v=97cb0484" defer></script>
-<script src="js/basis.js?v=9bdf4ead" defer></script>
+<script src="js/basis.js?v=580c6236" defer></script>
+<script src="js/beispiel.js?v=06fa80e4" defer></script>
 </body>
 </html>
 

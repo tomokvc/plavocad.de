@@ -1,0 +1,77 @@
+/* PlavoCAD – Beispielwohnung: Ebenen-Ansicht (beispiel.html und Teaser auf der Startseite).
+   Ergänzt plavocad.css, nutzt dieselben Farbvariablen. */
+
+/* Zeichenfläche: bleibt auch im Dunkelmodus weiß, wie ein Blatt Papier */
+.bx-stage{position:relative;background:#fff;aspect-ratio:1600/1654;overflow:hidden}
+.bx-stage>img,.bx-stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.bx-stage>img{transition:opacity .22s ease;pointer-events:none;user-select:none}
+.bx-stage>img.is-off{opacity:0}
+.bx-3d{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s .22s}
+.bx-3d img{max-width:94%;max-height:94%;object-fit:contain}
+[data-bx][data-mode="3d"] .bx-3d{opacity:1;visibility:visible;transition:opacity .22s ease}
+[data-bx][data-mode="3d"] .bx-rooms{display:none}
+
+/* Räume zum Antippen */
+.bx-rooms polygon{fill:transparent;stroke:transparent;cursor:pointer;outline:none;transition:fill .15s ease}
+.bx-rooms polygon:hover{fill:rgba(36,88,232,.10)}
+.bx-rooms polygon:focus-visible{fill:rgba(36,88,232,.14);stroke:#2458e8;stroke-width:2;stroke-dasharray:6 4}
+.bx-rooms polygon.is-on{fill:rgba(36,88,232,.16);stroke:#2458e8;stroke-width:2.5}
+.bx-rooms polygon{vector-effect:non-scaling-stroke}
+
+/* Ebenen-Schalter: wie eine Layerliste im CAD */
+.bx-sw{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .9rem;border:1px solid rgb(var(--c-rule));background:rgb(var(--c-sheet));
+  font:500 .74rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:rgb(var(--c-ink2));cursor:pointer;transition:border-color .15s,color .15s}
+.bx-sw:hover{border-color:rgb(var(--c-ink));color:rgb(var(--c-ink))}
+.bx-sw .bx-box{width:13px;height:13px;border:1.5px solid currentColor;flex:none;position:relative}
+.bx-sw[aria-pressed="true"]{border-color:rgb(var(--c-ink));color:rgb(var(--c-ink))}
+.bx-sw[aria-pressed="true"] .bx-box{background:rgb(var(--c-blue));border-color:rgb(var(--c-blue))}
+.bx-sw[aria-pressed="true"] .bx-box::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.bx-sw:disabled{opacity:.4;cursor:default}
+.bx-sw:focus-visible,.bx-seg button:focus-visible{outline:2px solid rgb(var(--c-blue));outline-offset:2px}
+
+/* Umschalter Exposé / Bemaßt / 3D */
+.bx-seg{display:inline-flex;border:1px solid rgb(var(--c-ink));background:rgb(var(--c-sheet))}
+.bx-seg button{min-height:44px;padding:0 1.05rem;font:500 .76rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:rgb(var(--c-ink2));border-left:1px solid rgb(var(--c-rule));cursor:pointer}
+.bx-seg button:first-child{border-left:0}
+.bx-seg button[aria-pressed="true"]{background:rgb(var(--c-ink));color:rgb(var(--c-sheet))}
+
+/* 3D-Ansichten wählen */
+.bx-views{display:flex;gap:.5rem}
+.bx-views button{border:1px solid rgb(var(--c-rule));background:#fff;padding:2px;width:76px;cursor:pointer}
+.bx-views button img{display:block;width:100%;height:52px;object-fit:contain}
+.bx-views button[aria-pressed="true"]{border-color:rgb(var(--c-blue));box-shadow:0 0 0 1px rgb(var(--c-blue))}
+
+/* Flächentabelle: aktive Zeile */
+.bx-tab tbody tr{cursor:pointer}
+.bx-tab tbody tr:hover{background:rgb(var(--c-wash))}
+.bx-tab tbody tr.is-on{background:rgb(var(--c-wash));box-shadow:inset 3px 0 0 rgb(var(--c-blue))}
+.bx-tab td,.bx-tab th{padding:.55rem .5rem}.bx-tab td:first-child,.bx-tab th:first-child{padding-left:1rem}.bx-tab td:last-child,.bx-tab th:last-child{padding-right:1rem}
+@media (min-width:640px){.bx-tab td,.bx-tab th{padding:.55rem .75rem}}
+
+/* Infozeile unter dem Plan */
+.bx-info{min-height:64px}
+.bx-info b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.35rem;text-transform:uppercase;line-height:1}
+
+/* Startaktion-Leiste oben auf der Startseite */
+.ak-bar{border-bottom:1px solid rgb(var(--c-ink));background:rgb(var(--c-sheet))}
+.ak-bar a{text-decoration:none}
+.ak-bar .ak-cta{font:500 .8rem/1 var(--mono);color:rgb(var(--c-blue));white-space:nowrap}
+.ak-bar a:hover .ak-cta{text-decoration:underline;text-underline-offset:4px}
+
+/* Instagram-Link */
+.ig{display:inline-flex;align-items:center;gap:.5rem}
+.ig svg{width:16px;height:16px;flex:none}
+
+@media (prefers-reduced-motion:reduce){.bx-stage>img,.bx-3d,.bx-rooms polygon{transition:none}}
+
+/* Ergänzende Hilfsklassen (nicht im kompilierten plavocad.css enthalten) */
+.bx-g44{grid-template-columns:52px minmax(0,1fr)}
+@media (min-width:768px){.bx-g14{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.bx-g380,.bx-g300{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1024px){.bx-g380{grid-template-columns:minmax(0,1fr) 380px}.bx-g300{grid-template-columns:minmax(0,1fr) 300px}}
+.gap-y-1\.5{row-gap:.375rem}.gap-y-5{row-gap:1.25rem}
+.mb-1\.5{margin-bottom:.375rem}.mt-1\.5{margin-top:.375rem}.pt-3{padding-top:.75rem}
+.max-w-\[560px\]{max-width:560px}
+.text-\[\.98rem\]{font-size:.98rem}.text-\[2\.4rem\]{font-size:2.4rem}
+@media (min-width:640px){.sm\:p-4{padding:1rem}.sm\:pt-4{padding-top:1rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}}
+@media (min-width:1024px){.lg\:pb-8{padding-bottom:2rem}}

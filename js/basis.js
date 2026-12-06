@@ -30,6 +30,7 @@
     $$('[data-lf]').forEach(el => { const v = C.lieferung[el.dataset.lf]; if (v !== undefined) el.textContent = v; });
     $$('[data-ak]').forEach(el => { el.textContent = { bis: ak.bisText, frei: ak.frei, gesamt: ak.gesamt }[el.dataset.ak]; });
     const a = $('#aktion'); if (a) a.hidden = !ak.aktiv;
+    $$('[data-ak-box]').forEach(el => { el.hidden = !ak.aktiv; });
     const p = $('#pause'); if (p) { p.hidden = !pause; if (pause) $('#pause-t').textContent = pause.text; }
     const fd = $('#flowdim');
     if (fd) PC.dim(fd, [{ w: 1 / 3, t: 'heute' }, { w: 1 / 3, t: lz.lang.replace('Werktagen', 'Werktage') }, { w: 1 / 3, t: 'Rechnung danach' }]);
