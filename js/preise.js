@@ -107,7 +107,7 @@ function pcBestellung(e, C, jetzt) {
   if (t === 'haus') {
     var w = pcZahl(e.ebenen, 1, 6), k = e.keller ? 1 : 0, d = e.dach ? 1 : 0, all = w + k + d;
     var single = P.wohnung + (w - 1) * P.ebene + (k + d) * P.nebenebene + (e.fl ? P.flaechenHaus : 0);
-    var paket = P.hausPaket + Math.max(0, all - 3) * P.ebene;
+    var paket = P.hausPaket + Math.max(0, w - 3) * P.ebene + Math.max(0, k + d - Math.max(0, 3 - w)) * P.nebenebene; // über 3 Ebenen: Wohnebene + ebene, Keller/Dach + nebenebene
     if (paket <= single) { pkg = true; add('Haus-Paket · ' + all + (all === 1 ? ' Ebene' : ' Ebenen') + ' inkl. Flächen', paket); }
     else {
       add('Grundriss 1. Ebene', P.wohnung);
