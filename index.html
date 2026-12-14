@@ -19,7 +19,7 @@
 <meta property="og:locale" content="de_DE">
 <link rel="stylesheet" href="css/fonts.css?v=2ceb729d">
 <link rel="stylesheet" href="css/plavocad.css?v=8b5b3457">
-<link rel="stylesheet" href="css/beispiel.css?v=795fe643">
+<link rel="stylesheet" href="css/beispiel.css?v=726d5fe7">
 </head>
 <body>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-sheet focus:px-3 focus:py-2 focus:border focus:border-ink">Zum Inhalt springen</a>
@@ -77,7 +77,7 @@
           <img class="after" src="img/expose-w1.svg?v=99bb4ed7" alt="Nachher: dieselbe Wohnung als heller, möblierter Grundriss mit Raumnamen und Flächen" width="816" height="579">
           <span class="seam" aria-hidden="true"><i>⟷</i></span>
           <input type="range" min="0" max="100" step="0.1" value="46" aria-label="Trennlinie verschieben: links die alte Kopie, rechts der fertige Grundriss">
-          <span class="lab l">Vorher · Kopie</span><span class="lab r">Nachher · PlavoCAD</span>
+          <span class="lab l">Was Sie schicken</span><span class="lab r">Was Sie bekommen</span>
         </div>
       </div>
       <div></div>
@@ -98,9 +98,44 @@
   </div>
 </section>
 
-<!-- ============ 02 · ABLAUF ============ -->
+<!-- ============ 02 · BEISPIEL ============ -->
+<section class="wrap pb-14 lg:pb-20 scroll-mt-24" id="beispiel" aria-labelledby="h-bsp">
+  <div class="grid lg:grid-cols-12 gap-4 items-end mb-6">
+    <div class="lg:col-span-7"><p class="eyebrow mb-3 flex items-center gap-3"><span class="border border-ink px-1.5 py-0.5 text-ink">02</span>Beispiel</p><h2 id="h-bsp" class="h-sec">Eine echte Wohnung</h2></div>
+    <p class="lg:col-span-5 text-ink2">1-Zimmer-Wohnung in Berlin, so wie sie geliefert wurde. Schalten Sie die Möbel aus oder sehen Sie sie in 3D.</p>
+  </div>
+  <div class="card grid bx-g300" data-bx data-mode="expose">
+    <div class="lg:border-r border-ink min-w-0 p-3 sm:p-5">
+      <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Ansicht">
+        <button type="button" class="bx-sw" data-sw="moebel" aria-pressed="true"><span class="bx-box" aria-hidden="true"></span>Möbel</button>
+        <button type="button" class="bx-sw" data-toggle="3d" aria-pressed="false"><span class="bx-box" aria-hidden="true"></span>3D</button>
+      </div>
+      <div class="bx-stage border border-rule max-w-[560px] mx-auto">
+        <img data-layer="boeden" src="img/bsp/boeden.webp?v=b2ba4fef" alt="" width="1600" height="1654" loading="lazy">
+        <img data-layer="moebel" src="img/bsp/moebel.webp?v=5016756e" alt="" width="1600" height="1654" loading="lazy">
+        <img data-layer="waende" src="img/bsp/waende.webp?v=a0df6581" alt="Grundriss der Beispielwohnung in Berlin: Wohnen/Schlafen, Küche, Bad, Flur und Loggia" width="1600" height="1654" loading="lazy">
+        <img data-layer="namen" src="img/bsp/namen.webp?v=48838bae" alt="" width="1600" height="1654" loading="lazy">
+        <div class="bx-3d"><img src="img/bsp/3d-1.webp?v=f32db488" alt="3D-Ansicht der Beispielwohnung von oben, möbliert" width="1176" height="1112" loading="lazy"></div>
+      </div>
+    </div>
+    <dl class="grid grid-cols-2 lg:grid-cols-1 content-start text-[.9rem] border-t lg:border-t-0 border-ink">
+      <div class="p-4 border-b border-rule"><dt class="lbl">Objekt</dt><dd class="font-mono mt-1">Beispielwohnung, Berlin</dd></div>
+      <div class="p-4 border-b border-rule"><dt class="lbl">Wohnfläche</dt><dd class="font-mono mt-1">30,22 m²</dd></div>
+      <div class="p-4 border-b border-rule col-span-2 lg:col-span-1"><dt class="lbl">Geliefert</dt><dd class="font-mono mt-1">Exposé-Grundriss, bemaßter Plan, Flächen, 3 × 3D</dd></div>
+      <div class="p-4 border-b border-rule col-span-2 lg:col-span-1"><dt class="lbl">Preis</dt><dd class="font-mono mt-1"><span data-bx-sum>60</span> € <span class="text-muted">(mit Flächen und 3D)</span></dd></div>
+      <div class="p-4 col-span-2 lg:col-span-1"><a class="font-mono text-[.84rem] text-blue underline underline-offset-4" href="beispiel.html">Ganzes Beispiel ansehen →</a></div>
+    </dl>
+  </div>
+  <div class="mt-4 grid sm:grid-cols-3 gap-px bg-ink border border-ink" aria-label="Die Exposé-Mappe dieser Wohnung">
+    <a class="bg-sheet p-4 hover:bg-wash flex flex-col gap-3" href="beispiel.html"><span class="bx-blatt bg-white border border-rule p-2"><img src="img/bsp/blatt-bemasst.webp?v=91dc1bd5" alt="Blatt 1: bemaßter Grundriss der Beispielwohnung" width="800" height="827" loading="lazy"></span><span><span class="lbl">Blatt 1</span><b class="block font-semibold">Grundriss bemaßt</b><span class="text-sm text-ink2">Maßketten und Flächentabelle, M 1:50</span></span></a>
+    <a class="bg-sheet p-4 hover:bg-wash flex flex-col gap-3" href="beispiel.html"><span class="bx-blatt bg-white border border-rule p-2"><img src="img/bsp/blatt-expose.webp?v=5c696c89" alt="Blatt 2: möblierter Exposé-Grundriss mit Böden" width="800" height="827" loading="lazy"></span><span><span class="lbl">Blatt 2</span><b class="block font-semibold">Exposé-Grundriss</b><span class="text-sm text-ink2">Möbliert, mit Böden, für Portal und Exposé</span></span></a>
+    <a class="bg-sheet p-4 hover:bg-wash flex flex-col gap-3" href="beispiel.html"><span class="bx-blatt bg-white border border-rule p-2"><img src="img/bsp/3d-2.webp?v=68ae9242" alt="Blatt 3 bis 5: 3D-Ansicht der Wohnung von Nordost" width="1190" height="893" loading="lazy"></span><span><span class="lbl">Blatt 3–5 · optional</span><b class="block font-semibold">3D-Ansichten</b><span class="text-sm text-ink2">Drei Blickwinkel, + <span data-p="d3">25</span> €</span></span></a>
+  </div>
+</section>
+
+<!-- ============ 03 · ABLAUF ============ -->
 <section class="wrap pb-14 lg:pb-20 scroll-mt-24" id="ablauf" aria-labelledby="h-ab">
-  <div class="mb-6"><p class="eyebrow mb-3 flex items-center gap-3"><span class="border border-ink px-1.5 py-0.5 text-ink">02</span>Ablauf</p><h2 id="h-ab" class="h-sec">Drei Schritte</h2></div>
+  <div class="mb-6"><p class="eyebrow mb-3 flex items-center gap-3"><span class="border border-ink px-1.5 py-0.5 text-ink">03</span>Ablauf</p><h2 id="h-ab" class="h-sec">Drei Schritte</h2></div>
   <div class="card p-5 sm:p-7">
     <div class="dim hidden md:block mb-4" id="flowdim" aria-hidden="true"></div>
     <ol class="grid md:grid-cols-3 gap-7 md:gap-0">
@@ -112,10 +147,10 @@
   <p class="mt-5"><a class="btn-ghost" href="bestellen.html">Mit Schritt 1 anfangen <span aria-hidden="true" class="font-mono">→</span></a></p>
 </section>
 
-<!-- ============ 03 · PREISE ============ -->
+<!-- ============ 04 · PREISE ============ -->
 <section class="wrap pb-14 lg:pb-20 scroll-mt-24" id="preise" aria-labelledby="h-pr">
   <div class="grid lg:grid-cols-12 gap-4 items-end mb-6">
-    <div class="lg:col-span-7"><p class="eyebrow mb-3 flex items-center gap-3"><span class="border border-ink px-1.5 py-0.5 text-ink">03</span>Preise</p><h2 id="h-pr" class="h-sec">Preise</h2></div>
+    <div class="lg:col-span-7"><p class="eyebrow mb-3 flex items-center gap-3"><span class="border border-ink px-1.5 py-0.5 text-ink">04</span>Preise</p><h2 id="h-pr" class="h-sec">Preise</h2></div>
     <p class="lg:col-span-5 text-ink2">Festpreise, die Sie vor der Bestellung sehen. Bei Häusern und ab 5 Wohnungen gilt automatisch der günstigere Preis.</p>
   </div>
   <div class="grid md:grid-cols-3 gap-4 md:gap-0 items-stretch">
@@ -159,36 +194,6 @@
     </div>
   </details>
   <p class="mt-3 font-mono text-[.76rem] text-muted">Alle Preise sind Endpreise. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer.</p>
-</section>
-
-<!-- ============ 04 · BEISPIEL ============ -->
-<section class="wrap pb-14 lg:pb-20 scroll-mt-24" id="beispiel" aria-labelledby="h-bsp">
-  <div class="grid lg:grid-cols-12 gap-4 items-end mb-6">
-    <div class="lg:col-span-7"><p class="eyebrow mb-3 flex items-center gap-3"><span class="border border-ink px-1.5 py-0.5 text-ink">04</span>Beispiel</p><h2 id="h-bsp" class="h-sec">Eine echte Wohnung</h2></div>
-    <p class="lg:col-span-5 text-ink2">1-Zimmer-Wohnung in Berlin, so wie sie geliefert wurde. Schalten Sie die Möbel aus oder sehen Sie sie in 3D.</p>
-  </div>
-  <div class="card grid bx-g300" data-bx data-mode="expose">
-    <div class="lg:border-r border-ink min-w-0 p-3 sm:p-5">
-      <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Ansicht">
-        <button type="button" class="bx-sw" data-sw="moebel" aria-pressed="true"><span class="bx-box" aria-hidden="true"></span>Möbel</button>
-        <button type="button" class="bx-sw" data-toggle="3d" aria-pressed="false"><span class="bx-box" aria-hidden="true"></span>3D</button>
-      </div>
-      <div class="bx-stage border border-rule max-w-[560px] mx-auto">
-        <img data-layer="boeden" src="img/bsp/boeden.webp?v=b2ba4fef" alt="" width="1600" height="1654" loading="lazy">
-        <img data-layer="moebel" src="img/bsp/moebel.webp?v=5016756e" alt="" width="1600" height="1654" loading="lazy">
-        <img data-layer="waende" src="img/bsp/waende.webp?v=a0df6581" alt="Grundriss der Beispielwohnung in Berlin: Wohnen/Schlafen, Küche, Bad, Flur und Loggia" width="1600" height="1654" loading="lazy">
-        <img data-layer="namen" src="img/bsp/namen.webp?v=48838bae" alt="" width="1600" height="1654" loading="lazy">
-        <div class="bx-3d"><img src="img/bsp/3d-1.webp?v=f32db488" alt="3D-Ansicht der Beispielwohnung von oben, möbliert" width="1176" height="1112" loading="lazy"></div>
-      </div>
-    </div>
-    <dl class="grid grid-cols-2 lg:grid-cols-1 content-start text-[.9rem] border-t lg:border-t-0 border-ink">
-      <div class="p-4 border-b border-rule"><dt class="lbl">Objekt</dt><dd class="font-mono mt-1">Beispielwohnung, Berlin</dd></div>
-      <div class="p-4 border-b border-rule"><dt class="lbl">Wohnfläche</dt><dd class="font-mono mt-1">30,22 m²</dd></div>
-      <div class="p-4 border-b border-rule col-span-2 lg:col-span-1"><dt class="lbl">Geliefert</dt><dd class="font-mono mt-1">Exposé-Grundriss, bemaßter Plan, Flächen, 3 × 3D</dd></div>
-      <div class="p-4 border-b border-rule col-span-2 lg:col-span-1"><dt class="lbl">Preis</dt><dd class="font-mono mt-1"><span data-bx-sum>60</span> € <span class="text-muted">(mit Flächen und 3D)</span></dd></div>
-      <div class="p-4 col-span-2 lg:col-span-1"><a class="font-mono text-[.84rem] text-blue underline underline-offset-4" href="beispiel.html">Ganzes Beispiel ansehen →</a></div>
-    </dl>
-  </div>
 </section>
 
 <!-- ============ 05 · FRAGEN ============ -->

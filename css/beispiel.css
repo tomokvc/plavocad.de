@@ -75,3 +75,7 @@
 .text-\[\.98rem\]{font-size:.98rem}.text-\[2\.4rem\]{font-size:2.4rem}
 @media (min-width:640px){.sm\:p-4{padding:1rem}.sm\:pt-4{padding-top:1rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}}
 @media (min-width:1024px){.lg\:pb-8{padding-bottom:2rem}}
+
+/* Blätter der Mappe (Startseite) */
+.bx-blatt{display:block;aspect-ratio:1/1}
+.bx-blatt img{display:block;width:100%;height:100%;object-fit:contain}
