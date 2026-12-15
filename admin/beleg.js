@@ -52,7 +52,7 @@
 .pcdoc * { box-sizing:border-box; }
 .pcdoc .m { font-family:"IBM Plex Mono",ui-monospace,monospace; }
 .pcdoc .lb { font:6.4pt "IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--pb); }
-.pcdoc .logo { position:absolute; right:16mm; top:12mm; width:72mm; }
+.pcdoc .logo { position:absolute; right:16mm; top:12mm; width:62mm; }
 .pcdoc .falz { position:absolute; left:4mm; width:4mm; border-top:.3pt solid var(--pb); }
 .pcdoc .abs { position:absolute; left:25mm; top:46mm; width:85mm; font:6.2pt "IBM Plex Mono",monospace; color:var(--pb); border-bottom:.4pt solid var(--i); padding-bottom:.8mm; white-space:nowrap; overflow:hidden; }
 .pcdoc .an { position:absolute; left:25mm; top:51mm; width:85mm; line-height:1.4; }
@@ -126,7 +126,7 @@
   function pdfLaden() {
     if (window.jspdf && window.PC_PDF_FONTS) return Promise.resolve();
     if (!laden) laden = new Promise((ok, nein) => {
-      const s = document.createElement('script'); s.src = BASIS + 'pdf.js'; s.onload = () => ok(); s.onerror = () => { laden = null; nein(new Error('Das PDF-Modul ließ sich nicht laden.')); };
+      const s = document.createElement('script'); s.src = BASIS + 'pdf.js?v=313220fb'; s.onload = () => ok(); s.onerror = () => { laden = null; nein(new Error('Das PDF-Modul ließ sich nicht laden.')); };
       document.head.appendChild(s);
     });
     return laden;
@@ -150,7 +150,7 @@
   function stempelZeichnen(doc, t) { farbe(doc, 'rt', 'draw'); doc.setLineWidth(0.4); schrift(doc, 'PlexMono', 'bold', 9.5, 'rt'); doc.setCharSpace(1); const w = doc.getTextWidth(t) + (t.length - 1) * 1 + 6; /* Zeichenabstand zählt getTextWidth nicht mit */ doc.rect(25, 16, w, 7); doc.text(t, 28, 21); doc.setCharSpace(0); }
   // Kopf mit Logo, Falzmarken, Absenderzeile, Anschrift und Infokasten (DIN 5008 Form B)
   function kopf(doc, I, info, stempel) {
-    if (window.PC_PDF_LOGO) doc.addImage(window.PC_PDF_LOGO, 'PNG', 210 - 16 - 72, 12, 72, 72 * 76 / 384);
+    if (window.PC_PDF_LOGO) doc.addImage(window.PC_PDF_LOGO, 'PNG', 210 - 16 - 62, 12, 62, 62 * 277/1536);
     farbe(doc, 'pb', 'draw'); doc.setLineWidth(0.1);
     [[105, 4], [148.5, 6], [210, 4]].forEach(([y, w]) => doc.line(4, y, 4 + w, y));
     if (stempel) stempelZeichnen(doc, stempel);
@@ -210,7 +210,7 @@
       seiten.push(doc.getNumberOfPages());
       if (erste) { kopf(doc, I, I.info, stempel); return 100; }
       if (stempel) stempelZeichnen(doc, stempel);
-      if (window.PC_PDF_LOGO) doc.addImage(window.PC_PDF_LOGO, 'PNG', 210 - 16 - 54, 12, 54, 54 * 76 / 384);
+      if (window.PC_PDF_LOGO) doc.addImage(window.PC_PDF_LOGO, 'PNG', 210 - 16 - 46, 12, 46, 46 * 277/1536);
       schrift(doc, 'PlexMono', 'normal', 8, 'pb'); doc.text(I.titel + ' ' + (I.nr || 'Entwurf') + ' · Fortsetzung', L, 30);
       return 40;
     };
@@ -256,8 +256,16 @@
     return doc.output('blob');
   }
 
+  // Briefvorlagen je Zielgruppe (Text kommt aus den Einstellungen)
+  const HINWEIS_B2B = m => 'Datenschutz: Ihre Geschäftsanschrift stammt aus öffentlich zugänglichen Quellen (z. B. Ihrer Website oder einem Immobilienportal). Ich nutze sie nur, um Ihnen dieses Angebot zu schicken (Art. 6 Abs. 1 lit. f DSGVO). Möchten Sie keine Post mehr von mir, genügt eine kurze Nachricht an ' + m + ', dann lösche ich Ihre Daten. Mehr: plavocad.de/datenschutz';
+  const VORLAGE = {
+    makler: { titel: 'GRUNDRISSE FÜR IHRE EXPOSÉS', hinweis: HINWEIS_B2B },
+    hv: { titel: 'GRUNDRISSE UND FLÄCHEN FÜR IHREN BESTAND', hinweis: HINWEIS_B2B },
+    privat: { titel: 'AUFMASS, GRUNDRISS UND WOHNFLÄCHE', hinweis: m => 'Datenschutz: Ihre Angaben nutze ich nur, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Möchten Sie das nicht mehr, genügt eine kurze Nachricht an ' + m + ', dann lösche ich Ihre Daten. Mehr: plavocad.de/datenschutz' }
+  };
   // Briefe an Maklerbüros (Akquise): ein Brief je Seite, mit Hinweis nach Art. 14 DSGVO
-  async function briefe(liste, F, text, C) {
+  async function briefe(liste, F, text, C, art) {
+    const V = VORLAGE[art] || VORLAGE.makler;
     await pdfLaden();
     const doc = neuesDoc(), heute = new Date(), L = MM.links, W = MM.breite;
     const datum = heute.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -268,17 +276,17 @@
         anschrift: [k.firma, k.name && k.name !== k.firma ? k.name : '', k.strasse, [k.plz, k.ort].filter(Boolean).join(' ')].filter(Boolean) };
       kopf(doc, I, [['Datum', datum], ['Telefon', F.tel], ['E-Mail', F.mail]].filter(r => r[1]), '');
       let y = 100;
-      schrift(doc, 'Barlow', 'bold', 18, 'i'); doc.text('GRUNDRISSE FÜR IHRE EXPOSÉS', L, y + 4); y += 12;
+      schrift(doc, 'Barlow', 'bold', 18, 'i'); doc.text(V.titel, L, y + 4); y += 12;
       let t = String(text || '').replace(/\{AKTION_BIS\}/g, bis).replace(/\{FIRMA\}/g, k.firma || '').replace(/\{ANREDE\}/g, k.name || '').replace(/Guten Tag ,/g, 'Guten Tag,').replace(/Guten Tag  /g, 'Guten Tag ');
       if (!k.name) t = t.replace(/^Guten Tag[^,\n]*,/, 'Sehr geehrte Damen und Herren,');
       y = absatz(doc, t, L, y, W) + 1;
       absatz(doc, F.inhaber || F.name, L, y + 1, W);
-      const hinweis = 'Datenschutz: Ihre Geschäftsanschrift stammt aus öffentlich zugänglichen Quellen (z. B. Ihrer Website oder einem Immobilienportal). Ich nutze sie nur, um Ihnen dieses Angebot zu schicken (Art. 6 Abs. 1 lit. f DSGVO). Möchten Sie keine Post mehr von mir, genügt eine kurze Nachricht an ' + (F.mail || 'kontakt@plavocad.de') + ', dann lösche ich Ihre Daten. Mehr: plavocad.de/datenschutz';
+      const hinweis = V.hinweis(F.mail || 'kontakt@plavocad.de');
       absatz(doc, hinweis, L, 297 - 46, W, 6.4, 'pb');
       fuss(doc, { fuss: [[F.name, F.inhaber, F.strasse, [F.plz, F.ort].filter(Boolean).join(' ')].filter(Boolean), [F.tel, F.mail, F.web].filter(Boolean), []],
         objekt: k.firma || k.name || '–', titel: 'Anschreiben', nr: 'Blatt ' + String(i + 1).padStart(3, '0'), stand: datum }, 1, 1);
     });
-    doc.setProperties({ title: 'PlavoCAD Anschreiben', author: F.inhaber || F.name, creator: 'PlavoCAD Admin' });
+    doc.setProperties({ title: 'PlavoCAD Anschreiben ' + (art || 'makler'), author: F.inhaber || F.name, creator: 'PlavoCAD Admin' });
     return doc.output('blob');
   }
 
@@ -286,5 +294,5 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
-  window.PCB = { html, pdf, briefe, laden: laden_, pdfLaden, TITEL, dateiname: b => (TITEL[b.art] || 'Beleg') + '_' + (b.nr || 'Entwurf') + '_PlavoCAD.pdf' };
+  window.PCB = { html, pdf, briefe, VORLAGE, laden: laden_, pdfLaden, TITEL, dateiname: b => (TITEL[b.art] || 'Beleg') + '_' + (b.nr || 'Entwurf') + '_PlavoCAD.pdf' };
 })();

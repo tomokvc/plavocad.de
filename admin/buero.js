@@ -3,6 +3,9 @@
 (() => {
   'use strict';
   const { $, $$, esc, api, toast, fehler, datum, zeit, heute } = PCA;
+  // Briefvorlage je Zielgruppe: Auswahl neben „Brief(e) als PDF“
+  const VTEXT = { makler: 'brief', hv: 'briefHv', privat: 'briefPrivat' };
+  const vorlage = () => { const s = document.querySelector('[data-vorlage]'); return s ? s.value : 'makler'; };
   const app = () => PCA.app();
   const eur = n => pcEur(+n || 0);
   const tagText = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : '–'; };
@@ -80,7 +83,7 @@
         '<div class="flex flex-wrap items-center gap-2 mb-4">' + (akq ? AFILTER.map(x => '<button type="button" data-f="' + x[0] + '" class="min-h-[40px] px-3 border font-mono text-[.74rem] uppercase tracking-[.08em] ' + (x[0] === filter ? 'bg-ink text-sheet border-ink' : 'bg-sheet border-rule hover:border-ink') + '">' + x[1] + ' <span class="opacity-60">' + basis.filter(x[2]).length + '</span></button>').join('') : '') +
           '<input id="kq" class="inp !min-h-[40px] sm:!w-[260px] sm:ml-auto" type="search" placeholder="Suchen: Firma, Name, Ort" value="' + esc(such) + '" aria-label="Kontakte durchsuchen"></div>' +
         (akq && rows.length ? '<div class="flex flex-wrap items-center gap-2 mb-3 min-h-[44px]"><label class="flex items-center gap-2 font-mono text-[.78rem] cursor-pointer"><input type="checkbox" id="alle" class="w-4 h-4"' + (rows.length && rows.every(k => sel.has(k.id)) ? ' checked' : '') + '> Alle ' + rows.length + ' auswählen</label>' +
-          '<span id="selinfo" class="font-mono text-[.78rem] text-muted"></span><span class="ml-auto flex flex-wrap gap-2"><button type="button" class="btn-ghost !min-h-[40px]" id="b-briefe" disabled>Briefe als PDF</button><button type="button" class="btn-ghost !min-h-[40px]" id="b-ang" disabled>Als angeschrieben markieren</button></span></div>' : '') +
+          '<span id="selinfo" class="font-mono text-[.78rem] text-muted"></span><span class="ml-auto flex flex-wrap gap-2">' + '<select class="inp !min-h-[40px] !py-1 !w-auto" data-vorlage aria-label="Briefvorlage"><option value="makler">Vorlage: Makler</option><option value="hv">Vorlage: Hausverwaltung</option><option value="privat">Vorlage: Privat</option></select>' + '<button type="button" class="btn-ghost !min-h-[40px]" id="b-briefe" disabled>Briefe als PDF</button><button type="button" class="btn-ghost !min-h-[40px]" id="b-ang" disabled>Als angeschrieben markieren</button></span></div>' : '') +
         (rows.length ? '<ul class="card divide-y divide-rule">' + rows.map(k => '<li class="flex items-stretch' + (akq && k.wiedervorlage && k.wiedervorlage <= heute() ? ' bg-wash/50' : '') + '">' +
             (akq ? '<label class="flex items-center px-3 border-r border-rule cursor-pointer"><input type="checkbox" class="w-4 h-4" data-sel="' + k.id + '"' + (sel.has(k.id) ? ' checked' : '') + ' aria-label="' + esc(wer(k)) + ' auswählen"></label>' : '') +
             '<a class="grow grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-x-4 gap-y-1 items-center px-4 py-3 hover:bg-wash" href="#/k/' + k.id + '">' +
@@ -101,7 +104,7 @@
         const liste = L.filter(k => sel.has(k.id)), ohne = liste.filter(k => !k.strasse || !k.plz || !k.ort);
         if (ohne.length) toast(ohne.length + ' Kontakt(e) ohne vollständige Anschrift: ' + ohne.slice(0, 3).map(wer).join(', ') + (ohne.length > 3 ? ' …' : '') + '. Die Briefe sind trotzdem erstellt.', true);
         const btn = $('#b-briefe'); btn.disabled = true; btn.textContent = 'Erstellt PDF …';
-        try { const F = await firma(), C = await konfig(); const blob = await PCB.briefe(liste, F, F.brief, C); PCB.laden(blob, 'PlavoCAD_Anschreiben_' + heute() + '.pdf'); toast(liste.length + ' Brief(e) erstellt. Nach dem Versand: „Als angeschrieben markieren“.'); }
+        try { const F = await firma(), C = await konfig(); const art = vorlage(btn); const blob = await PCB.briefe(liste, F, F[VTEXT[art]] || F.brief, C, art); PCB.laden(blob, 'PlavoCAD_Anschreiben_' + ({ makler: 'Makler', hv: 'Hausverwaltung', privat: 'Privat' }[art]) + '_' + heute() + '.pdf'); toast(liste.length + ' Brief(e) erstellt. Nach dem Versand: „Als angeschrieben markieren“.'); }
         catch (e) { fehler(e); } finally { btn.disabled = false; btn.textContent = 'Briefe als PDF'; }
       };
       $('#b-ang').onclick = async () => {
@@ -155,7 +158,7 @@
       '</div><aside class="lg:col-span-5 flex flex-col gap-5">' +
         '<form id="k-f" class="card p-4 sm:p-5 grid gap-4" novalidate>' + stamm(k) + '<label class="field"><span class="lbl">Notiz (bleibt stehen)</span><textarea class="inp min-h-[90px]" name="notiz" rows="3">' + esc(k.notiz) + '</textarea></label>' +
           '<div class="flex flex-wrap gap-2"><button class="btn-primary" type="submit">Speichern</button>' + (k.mail ? '<a class="btn-ghost" href="mailto:' + esc(k.mail) + '">E-Mail</a>' : '') + (k.tel ? '<a class="btn-ghost" href="tel:' + esc(k.tel.replace(/[^\d+]/g, '')) + '">Anrufen</a>' : '') + '</div></form>' +
-        '<div class="flex flex-wrap gap-2">' + (!kunde ? '<button type="button" class="btn-ghost" id="k-brief">Brief als PDF</button>' : '') + (kunde ? '<button type="button" class="btn-ghost" data-ph="interessiert" data-wv="0">Zur Akquise verschieben</button>' : '') +
+        '<div class="flex flex-wrap gap-2">' + (!kunde ? '<select class="inp !min-h-[40px] !py-1 !w-auto" data-vorlage aria-label="Briefvorlage"><option value="makler">Vorlage: Makler</option><option value="hv">Vorlage: Hausverwaltung</option><option value="privat">Vorlage: Privat</option></select>' + '<button type="button" class="btn-ghost" id="k-brief">Brief als PDF</button>' : '') + (kunde ? '<button type="button" class="btn-ghost" data-ph="interessiert" data-wv="0">Zur Akquise verschieben</button>' : '') +
           '<button type="button" class="btn-ghost !border-warn !text-warn ml-auto" id="k-del">Löschen</button></div>' +
         '<p class="font-mono text-[.74rem] text-muted">Angelegt ' + zeit(k.erstellt) + (k.quelle ? ' · Quelle: ' + esc(k.quelle) : '') + '</p>' +
       '</aside></div>';
@@ -168,7 +171,7 @@
     const br = $('#k-brief');
     if (br) br.onclick = async () => {
       br.disabled = true; br.textContent = 'Erstellt PDF …';
-      try { const F = await firma(), C = await konfig(); PCB.laden(await PCB.briefe([k], F, F.brief, C), 'PlavoCAD_Anschreiben_' + (k.firma || k.name || k.id).replace(/[^\wäöüÄÖÜß-]+/g, '_') + '.pdf'); toast('Brief erstellt. Nach dem Versand: Phase „Angeschrieben“.'); }
+      try { const F = await firma(), C = await konfig(); const art = vorlage(br); PCB.laden(await PCB.briefe([k], F, F[VTEXT[art]] || F.brief, C, art), 'PlavoCAD_Anschreiben_' + (k.firma || k.name || k.id).replace(/[^\wäöüÄÖÜß-]+/g, '_') + '.pdf'); toast('Brief erstellt. Nach dem Versand: Phase „Angeschrieben“.'); }
       catch (e) { fehler(e); } finally { br.disabled = false; br.textContent = 'Brief als PDF'; }
     };
     const del = $('#k-del');
@@ -510,6 +513,9 @@
         t('angebotEin', 'Angebot: Einleitung', 2) + t('angebotAus', 'Angebot: Schluss ({GUELTIG} = Datum)', 2) + t('rechnungEin', 'Rechnung: Einleitung', 2) + t('rechnungAus', 'Rechnung: Schluss ({FAELLIG} = Datum)', 2) + '</div></section>' +
       '<section class="card"><h2 class="px-4 sm:px-5 py-3 border-b border-ink font-display uppercase text-[1.3rem]">Anschreiben und Morgen-Mail</h2><div class="p-4 sm:p-5 grid gap-4">' +
         t('brief', 'Brief an Maklerbüros ({ANREDE} = Ansprechpartner, {AKTION_BIS} = Ende der Startaktion)', 12) +
+        t('briefHv', 'Brief an Hausverwaltungen ({ANREDE} = Ansprechpartner)', 12) +
+        t('briefPrivat', 'Brief an Privatkunden ({ANREDE} = Name)', 12) +
+        '<p class="text-[.84rem] text-muted">Welche Vorlage ein Brief nutzt, legt die Auswahl in der Akquise neben „Briefe als PDF“ fest.</p>' +
         '<p class="text-[.84rem] text-muted">Unter jedem Brief steht automatisch der Datenschutzhinweis nach Art. 14 DSGVO.</p>' +
         '<label class="opt"><input type="checkbox" name="morgenmail"' + (F.morgenmail ? ' checked' : '') + '><span class="box"></span><span><b class="block">Morgen-Mail an kontakt@plavocad.de</b><span class="text-[.84rem] text-muted">Gegen 7 Uhr, nur wenn etwas ansteht: neue Bestellungen, fällige Lieferungen, Wiedervorlagen, überfällige Rechnungen.</span></span></label>' +
         '<div><button type="button" class="btn-ghost" id="mm-test">Übersicht jetzt senden</button></div></div></section>' +
