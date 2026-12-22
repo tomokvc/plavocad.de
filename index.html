@@ -17,8 +17,10 @@
 <meta property="og:description" content="Aus der alten Kopie, einem Handyfoto oder einem Aufmaß vor Ort wird ein sauberer Grundriss mit Wohnfläche. Festpreise ab 35 €, erst prüfen, dann zahlen.">
 <meta property="og:image" content="https://plavocad.de/img/og-plavocad.jpg">
 <meta property="og:locale" content="de_DE">
-<link rel="stylesheet" href="css/fonts.css?v=68820c8e">
-<link rel="stylesheet" href="css/neu.css?v=78f983ad">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=be8827a6">
+<link rel="stylesheet" href="css/neu.css?v=f575da4d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://plavocad.de/#firma", "name": "PlavoCAD", "url": "https://plavocad.de/", "image": "https://plavocad.de/img/og-plavocad.jpg", "telephone": "+49 172 3136117", "email": "kontakt@plavocad.de", "founder": {"@type": "Person", "name": "Tomo Kovačević"}, "address": {"@type": "PostalAddress", "streetAddress": "Spandauer Str. 210", "postalCode": "14612", "addressLocality": "Falkensee", "addressCountry": "DE"}, "areaServed": [{"@type": "Country", "name": "Deutschland"}, {"@type": "City", "name": "Falkensee"}, {"@type": "City", "name": "Dallgow-Döberitz"}, {"@type": "AdministrativeArea", "name": "Berlin-Spandau"}], "description": "Grundrisse, Wohnflächenberechnung und Aufmaß für Makler, Hausverwaltungen und Eigentümer."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Arbeiten Sie auch außerhalb von Berlin?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Das Zeichnen läuft komplett online, egal wo die Wohnung liegt: Unterlagen hochladen, Grundriss per E-Mail bekommen. Nur das Aufmaß vor Ort biete ich in Falkensee, Dallgow-Döberitz und Spandau an."}}, {"@type": "Question", "name": "Reicht ein Handyfoto vom Papierplan?", "acceptedAnswer": {"@type": "Answer", "text": "Meistens ja. Fotografieren Sie den Plan gerade von oben, bei gutem Licht und ohne Schatten. Wichtig ist, dass die Maße lesbar sind. Ist etwas unklar, frage ich nach, bevor ich zeichne."}}, {"@type": "Question", "name": "Es gibt gar keinen Plan. Was dann?", "acceptedAnswer": {"@type": "Answer", "text": "Dann messe ich Ihre Wohnung vor Ort auf, in Falkensee, Dallgow-Döberitz und Spandau, auch abends und samstags. Sie bekommen Grundriss und Wohnfläche zwei Werktage nach dem Termin."}}, {"@type": "Question", "name": "Was ist, wenn meine Vorlage nicht brauchbar ist?", "acceptedAnswer": {"@type": "Answer", "text": "Dann melde ich mich, bevor ich anfange, und sage, was fehlt. Kann ich aus den Unterlagen keinen sauberen Grundriss zeichnen, zahlen Sie nichts."}}, {"@type": "Question", "name": "Wie genau sind die Flächen?", "acceptedAnswer": {"@type": "Answer", "text": "So genau wie Ihre Unterlagen. Ich ermittle die Flächen in Anlehnung an die WoFlV aus den Plänen. Das ist keine amtliche oder gutachterliche Berechnung, die Angaben sind ohne Gewähr. Widersprechen sich Maße im Plan, sage ich Bescheid."}}, {"@type": "Question", "name": "Welche Formate bekomme ich?", "acceptedAnswer": {"@type": "Answer", "text": "PDF im A4-Querformat zum Drucken und PNG mit 3000 px Breite für Portale wie ImmoScout24. Auf Wunsch auch ohne Möbel, mit Ihrem Büro-Logo oder als Excel-Flächenliste."}}, {"@type": "Question", "name": "Wie bezahle ich?", "acceptedAnswer": {"@type": "Answer", "text": "Per Überweisung nach Lieferung. Die Rechnung kommt per E-Mail, wenn Sie den Grundriss geprüft haben. Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -36,7 +38,7 @@
 
 <main id="main">
 <div class="aktion" data-ak-box>
-  <a class="wrap" href="bestellen.html"><span class="tag">Startaktion bis <span data-ak="bis">31.01.</span></span><span><b>Ihr erster Grundriss mit Wohnfläche ist kostenlos.</b> <span class="grau">Für die ersten <span data-ak="gesamt">10</span> Maklerbüros, noch <span data-ak="frei">10</span> frei.</span></span><span class="cta">Jetzt einlösen →</span></a>
+  <a class="wrap" href="bestellen.html"><span class="tag">Startaktion bis <span data-ak="bis">31.01.</span></span><span><b>Ihr erster Grundriss mit Wohnfläche ist kostenlos.</b> <span class="grau">Für die ersten <span data-ak="gesamt">10</span> Maklerbüros.</span></span><span class="cta">Jetzt einlösen →</span></a>
 </div>
 
 <!-- ±0,00 · HERO -->
@@ -47,6 +49,7 @@
         <p class="kote"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1.5 1.5H20.5L11 18.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 1.5H20.5L11 18.5Z" fill="currentColor"/></svg><span class="wert">±0,00</span><span class="was">Grundriss · Wohnfläche · Aufmaß</span></p>
         <h1 id="h1" class="h-xl">Alter Plan rein.<br><span class="blau">Grundriss raus.</span></h1>
         <p class="lead">Aus der Kopie aus der Bauakte, einem Handyfoto oder meinem Aufmaß vor Ort wird ein sauberer Grundriss mit Wohnfläche. Fertig für Exposé, Akte oder Vermietung.</p>
+        <nav class="ichbin" aria-label="Schnellauswahl"><span class="lbl">Ich bin</span><a href="bestellen.html">Makler</a><a href="hausverwaltungen.html">Verwaltung</a><a href="privatkunden.html">Eigentümer</a></nav>
         <div class="hero-ctas">
           <a class="btn btn-blau" href="bestellen.html">Grundriss bestellen <span class="pf" aria-hidden="true">→</span></a>
           <a class="link" href="#wege">Welches Angebot passt?</a>
@@ -60,7 +63,7 @@
         <div class="dim" id="hx" aria-hidden="true"></div>
         <div class="vdim" id="hy" aria-hidden="true"></div>
         <div class="cmp" id="cmp-hero">
-          <img src="img/vorlage-w1.jpg?v=a5e3bbad" alt="Vorher: alte, schwer lesbare Kopie eines Wohnungsgrundrisses aus der Bauakte (nachgestellt)" width="1200" height="852">
+          <img src="img/vorlage-w1.webp?v=e81e031d" alt="Vorher: alte, schwer lesbare Kopie eines Wohnungsgrundrisses aus der Bauakte (nachgestellt)" width="1200" height="852">
           <img class="after" src="img/expose-w1.svg?v=812f6049" alt="Nachher: dieselbe Wohnung als heller, möblierter Grundriss mit Raumnamen und Flächen" width="816" height="579">
           <span class="seam" aria-hidden="true"><i>⟷</i></span>
           <input type="range" min="0" max="100" step="0.1" value="46" aria-label="Trennlinie verschieben: links die alte Kopie, rechts der fertige Grundriss">
@@ -89,26 +92,26 @@
     <div class="auf">
       <p class="kote"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1.5 1.5H20.5L11 18.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 1.5H20.5L11 18.5Z" fill="currentColor"/></svg><span class="wert">−1,00</span><span class="was">Wer zeichnet</span></p>
       <h2 id="h-person" class="zitat">Sie sprechen<br>direkt mit mir.</h2>
-      <p class="lead">Ich bin Tomo, studiere Bauingenieurwesen an der TU Berlin und zeichne jeden Grundriss selbst. Kein Callcenter, keine Weitergabe ins Ausland. Wenn etwas im Plan unklar ist, rufe ich an, bevor ich rate.</p>
+      <p class="lead">Ich bin Tomo, studiere Bauingenieurwesen an der TU Berlin und zeichne jeden Grundriss selbst, von der ersten Vorlage bis zur Lieferung. Wenn etwas im Plan unklar ist, rufe ich an, bevor ich rate.</p>
       <div class="kontakt"><a class="tel" href="tel:+491723136117">0172 313 61 17</a><span class="klein">Antwort am selben Werktag</span><a class="link" href="ueber-mich.html">Mehr über mich</a></div>
     </div>
   </div>
 </section>
 
 <!-- −2,00 · BEISPIEL -->
-<section class="ab" id="beispiel" aria-labelledby="h-bsp">
+<section class="ab ab-tisch" id="beispiel" aria-labelledby="h-bsp">
   <div class="wrap">
     <div class="ab-kopf auf"><div><p class="kote"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1.5 1.5H20.5L11 18.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 1.5H20.5L11 18.5Z" fill="currentColor"/></svg><span class="wert">−2,00</span><span class="was">Beispiel</span></p><h2 id="h-bsp" class="h-l">Ein echter Plansatz</h2></div><p class="lead">Eine 1-Zimmer-Wohnung in Berlin, so wie sie geliefert wurde. Jedes Blatt einzeln bestellbar.</p></div>
     <div class="plansatz">
-      <a class="pblatt auf" href="beispiel.html"><span class="bild"><img src="img/bsp/blatt-bemasst.webp?v=91dc1bd5" alt="Bemaßter Grundriss mit Maßketten und Flächentabelle" loading="lazy"></span><span class="fuss"><b>Grundriss bemaßt</b><span class="nr">01</span><span class="klein">Maßketten und Flächen, M 1:50</span></span></a>
-      <a class="pblatt auf" href="beispiel.html"><span class="bild"><img src="img/bsp/blatt-expose.webp?v=5c696c89" alt="Möblierter Exposé-Grundriss mit Böden" loading="lazy"></span><span class="fuss"><b>Exposé-Grundriss</b><span class="nr">02</span><span class="klein">Möbliert, mit Böden, fürs Portal</span></span></a>
-      <a class="pblatt auf" href="beispiel.html"><span class="bild"><img src="img/bsp/3d-1.webp?v=f32db488" alt="3D-Ansicht derselben Wohnung" loading="lazy"></span><span class="fuss"><b>3D-Ansicht</b><span class="nr">03</span><span class="klein">Optional, drei Blickwinkel</span></span></a>
+      <a class="pblatt auf" href="beispiel.html"><span class="bild"><img width="800" height="827" src="img/bsp/blatt-bemasst.webp?v=91dc1bd5" alt="Bemaßter Grundriss mit Maßketten und Flächentabelle" loading="lazy"></span><span class="fuss"><b>Grundriss bemaßt</b><span class="nr">01</span><span class="klein">Maßketten und Flächen, M 1:50</span></span></a>
+      <a class="pblatt auf" href="beispiel.html"><span class="bild"><img width="800" height="827" src="img/bsp/blatt-expose.webp?v=5c696c89" alt="Möblierter Exposé-Grundriss mit Böden" loading="lazy"></span><span class="fuss"><b>Exposé-Grundriss</b><span class="nr">02</span><span class="klein">Möbliert, mit Böden, fürs Portal</span></span></a>
+      <a class="pblatt auf" href="beispiel.html"><span class="bild"><img width="1176" height="1112" src="img/bsp/3d-1.webp?v=f32db488" alt="3D-Ansicht derselben Wohnung" loading="lazy"></span><span class="fuss"><b>3D-Ansicht</b><span class="nr">03</span><span class="klein">Optional, drei Blickwinkel</span></span></a>
     </div>
   </div>
 </section>
 
 <!-- −3,00 · ABLAUF -->
-<section class="ab" id="ablauf" aria-labelledby="h-ab">
+<section class="ab ab-blau" id="ablauf" aria-labelledby="h-ab">
   <div class="wrap">
     <div class="ab-kopf auf"><div><p class="kote"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1.5 1.5H20.5L11 18.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 1.5H20.5L11 18.5Z" fill="currentColor"/></svg><span class="wert">−3,00</span><span class="was">Ablauf</span></p><h2 id="h-ab" class="h-l">Drei Schritte</h2></div></div>
     <ol class="kette">

@@ -17,9 +17,10 @@
 <meta property="og:description" content="Grundrisse aus einer Kopie der Bauakte und aus einer Handzeichnung, dazu eine Bestandsmappe mit Flächenliste.">
 <meta property="og:image" content="https://plavocad.de/img/og-plavocad.jpg">
 <meta property="og:locale" content="de_DE">
-<link rel="stylesheet" href="css/fonts.css?v=2ceb729d">
-<link rel="stylesheet" href="css/plavocad.css?v=8b5b3457">
-<link rel="stylesheet" href="css/neu.css?v=78f983ad">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=be8827a6">
+<link rel="stylesheet" href="css/plavocad.css?v=ed890483">
+<link rel="stylesheet" href="css/neu.css?v=f575da4d">
 </head>
 <body class="unter">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-sheet focus:px-3 focus:py-2 focus:border focus:border-ink">Zum Inhalt springen</a>
@@ -70,15 +71,15 @@
       <div class="p-4 sm:p-6 lg:border-r border-ink">
         <div role="tabpanel" id="p1-x" aria-labelledby="t1-x">
           <div class="cmp border border-rule aspect-[816/579]" style="--x:50%">
-            <img src="img/vorlage-w1.jpg?v=70cc1451" alt="" width="1200" height="852" loading="lazy">
-            <img class="after" src="img/expose-w1.svg?v=99bb4ed7" alt="" width="816" height="579" loading="lazy">
+            <img src="img/vorlage-w1.webp?v=e81e031d" alt="" width="1200" height="852" loading="lazy">
+            <img class="after" src="img/expose-w1.svg?v=812f6049" alt="" width="816" height="579" loading="lazy">
             <span class="seam" aria-hidden="true"><i>⟷</i></span>
             <input type="range" min="0" max="100" step="0.5" value="50" aria-label="Trennlinie verschieben: links die Kopie aus der Bauakte, rechts der fertige Grundriss">
             <span class="lab l">Vorher</span><span class="lab r">Nachher</span>
           </div>
         </div>
-        <figure role="tabpanel" id="p1-v" aria-labelledby="t1-v" hidden><img src="img/vorlage-w1.jpg?v=70cc1451" alt="Typische alte Kopie eines Wohnungsgrundrisses aus der Bauakte, nachgestellt" width="1200" height="852" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Vorlage · Kopie aus der Bauakte (nachgestellt)</figcaption></figure>
-        <figure role="tabpanel" id="p1-e" aria-labelledby="t1-e" hidden><img src="img/expose-w1.svg?v=99bb4ed7" alt="Dieselbe Wohnung als möblierter Grundriss mit Raumnamen und Flächen" width="816" height="579" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Ergebnis · möbliert, mit Flächen · PDF und PNG</figcaption></figure>
+        <figure role="tabpanel" id="p1-v" aria-labelledby="t1-v" hidden><img src="img/vorlage-w1.webp?v=e81e031d" alt="Typische alte Kopie eines Wohnungsgrundrisses aus der Bauakte, nachgestellt" width="1200" height="852" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Vorlage · Kopie aus der Bauakte (nachgestellt)</figcaption></figure>
+        <figure role="tabpanel" id="p1-e" aria-labelledby="t1-e" hidden><img src="img/expose-w1.svg?v=812f6049" alt="Dieselbe Wohnung als möblierter Grundriss mit Raumnamen und Flächen" width="816" height="579" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Ergebnis · möbliert, mit Flächen · PDF und PNG</figcaption></figure>
         <div class="mt-4 grid sm:grid-cols-2 gap-px bg-ink border border-ink">
           <a class="bg-sheet p-3.5 flex items-center gap-3 hover:bg-wash" href="muster/PlavoCAD_Muster-Lieferung_Wohnung.pdf" download><span class="tag border-ink bg-ink text-sheet">PDF</span><span class="min-w-0"><b class="block font-semibold">Muster-Lieferung</b><span class="text-sm text-muted">A4 quer · mit Flächenliste · 155 KB</span></span></a>
           <a class="bg-sheet p-3.5 flex items-center gap-3 hover:bg-wash" href="muster/PlavoCAD_Muster-Grundriss_Wohnung.png" download><span class="tag border-ink bg-ink text-sheet">PNG</span><span class="min-w-0"><b class="block font-semibold">Grundriss fürs Portal</b><span class="text-sm text-muted">3000 px breit · 223 KB</span></span></a>
@@ -100,8 +101,8 @@
   <div class="flex items-baseline gap-3 mb-4"><span class="font-mono text-muted">02</span><h2 id="h-b2" class="font-display font-bold uppercase text-[1.9rem] leading-none">Einfamilienhaus, Obergeschoss</h2></div>
   <div class="card grid lg:grid-cols-[minmax(0,1fr)_280px]">
     <div class="p-4 sm:p-6 lg:border-r border-ink grid sm:grid-cols-2 gap-4">
-      <figure><img src="img/ref/b2-hand.jpg?v=5fca0c37" alt="Vorher: Handzeichnung eines Obergeschosses im Maßstab 1:50" width="1200" height="1527" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Vorher · Handzeichnung 1:50</figcaption></figure>
-      <figure><img src="img/ref/b2-expose.jpg?v=f03f2f6f" alt="Nachher: dasselbe Obergeschoss als möblierter Grundriss mit Flächen" width="1200" height="1749" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Nachher · Grundriss mit Flächen</figcaption></figure>
+      <figure><img src="img/ref/b2-hand.jpg?v=ed391e35" alt="Vorher: Handzeichnung eines Obergeschosses im Maßstab 1:50" width="1200" height="1527" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Vorher · Handzeichnung 1:50</figcaption></figure>
+      <figure><img src="img/ref/b2-expose.jpg?v=6dceecd7" alt="Nachher: dasselbe Obergeschoss als möblierter Grundriss mit Flächen" width="1200" height="1749" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Nachher · Grundriss mit Flächen</figcaption></figure>
     </div>
     <dl class="grid grid-cols-2 lg:grid-cols-1 content-start text-[.9rem] border-t lg:border-t-0 border-ink">
       <div class="p-4 border-b border-rule"><dt class="lbl">Vorlage</dt><dd class="font-mono mt-1">Handzeichnung (Übung aus dem Studium)</dd></div>
@@ -124,9 +125,9 @@
     </div>
     <div class="grid lg:grid-cols-[minmax(0,1fr)_280px]">
       <div class="p-4 sm:p-6 lg:border-r border-ink">
-        <figure role="tabpanel" id="p3-g" aria-labelledby="t3-g"><img src="img/hv/geschoss.svg?v=35b54d14" alt="Regelgeschoss des Musterhauses mit drei Wohnungen, Treppenhaus, Raumnamen und Flächen" width="1055" height="888" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Geschossplan · jede Wohnung mit Nummer und Wohnfläche</figcaption></figure>
-        <figure role="tabpanel" id="p3-w" aria-labelledby="t3-w" hidden><img src="img/hv/mappe-4.jpg?v=7dbd3014" alt="Wohnungsblatt WE 01 mit hervorgehobener Wohnung und Raumtabelle" width="1200" height="848" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Wohnungsblatt · ein Blatt je Wohnung, A4 quer</figcaption></figure>
-        <figure role="tabpanel" id="p3-f" aria-labelledby="t3-f" hidden><img src="img/hv/mappe-2.jpg?v=a5712691" alt="Flächenliste aller 12 Wohnungen mit Summen je Geschoss" width="1200" height="848" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Flächenliste · als PDF und Excel</figcaption></figure>
+        <figure role="tabpanel" id="p3-g" aria-labelledby="t3-g"><img src="img/hv/geschoss.svg?v=64abcb2d" alt="Regelgeschoss des Musterhauses mit drei Wohnungen, Treppenhaus, Raumnamen und Flächen" width="1055" height="888" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Geschossplan · jede Wohnung mit Nummer und Wohnfläche</figcaption></figure>
+        <figure role="tabpanel" id="p3-w" aria-labelledby="t3-w" hidden><img src="img/hv/mappe-4.jpg?v=d7e2b232" alt="Wohnungsblatt WE 01 mit hervorgehobener Wohnung und Raumtabelle" width="1200" height="848" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Wohnungsblatt · ein Blatt je Wohnung, A4 quer</figcaption></figure>
+        <figure role="tabpanel" id="p3-f" aria-labelledby="t3-f" hidden><img src="img/hv/mappe-2.jpg?v=19c57bd2" alt="Flächenliste aller 12 Wohnungen mit Summen je Geschoss" width="1200" height="848" loading="lazy" class="w-full h-auto border border-rule bg-white"><figcaption class="mt-2 font-mono text-[.74rem] text-muted">Flächenliste · als PDF und Excel</figcaption></figure>
         <div class="mt-4 grid sm:grid-cols-2 gap-px bg-ink border border-ink">
           <a class="bg-sheet p-3.5 flex items-center gap-3 hover:bg-wash" href="muster/PlavoCAD_Muster-Mappe_Beispielstrasse-12.pdf" download><span class="tag border-ink bg-ink text-sheet">PDF</span><span class="min-w-0"><b class="block font-semibold">Muster-Mappe</b><span class="text-sm text-muted">A4 quer · 317 KB</span></span></a>
           <a class="bg-sheet p-3.5 flex items-center gap-3 hover:bg-wash" href="muster/PlavoCAD_Muster-Flaechenliste_Beispielstrasse-12.xlsx" download><span class="tag border-ink bg-ink text-sheet">XLSX</span><span class="min-w-0"><b class="block font-semibold">Flächenliste</b><span class="text-sm text-muted">Excel · 9 KB</span></span></a>

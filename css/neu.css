@@ -25,7 +25,7 @@ p,li{text-wrap:pretty}
 
 /* ---------- Typo ---------- */
 .mono{font-family:var(--mono)}
-.lbl{font:500 .72rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grau)}
+.lbl{font:500 .8rem/1.25 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grau)}
 .h-xl{font:700 clamp(3rem,5.3vw,5rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.005em}
 .h-l{font:700 clamp(2.4rem,4.6vw,4rem)/.92 var(--display);text-transform:uppercase}
 .h-m{font:700 1.7rem/1 var(--display);text-transform:uppercase}
@@ -45,7 +45,7 @@ p,li{text-wrap:pretty}
 .link:hover{color:var(--blau);text-decoration-color:var(--blau)}
 
 /* ---------- Kote als Abschnittsmarke ---------- */
-.kote{display:inline-flex;align-items:flex-end;gap:10px;font:500 .78rem/1 var(--mono);letter-spacing:.08em;color:var(--tusche)}
+.kote{display:inline-flex;align-items:flex-end;gap:10px;font:500 .84rem/1 var(--mono);letter-spacing:.08em;color:var(--tusche)}
 .kote svg{width:22px;height:20px;flex:none}
 .kote .wert{position:relative;padding-bottom:7px;min-width:64px}
 .kote .wert::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform-origin:left center}
@@ -170,16 +170,16 @@ p,li{text-wrap:pretty}
 .reiter button[aria-selected="true"]{background:var(--tusche);color:var(--papier)}
 .reiter button:hover:not([aria-selected="true"]){background:var(--blau-flaeche)}
 .reiter button:focus-visible{outline:3px solid var(--blau);outline-offset:-3px}
-.tafel{display:grid;border:1px solid var(--tusche);background:var(--blatt)}
+.tafel{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--tusche);background:var(--blatt)}
 @media(min-width:900px){.tafel{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .tafel .gross{padding:var(--s5) var(--s4);border-bottom:1px solid var(--tusche);display:flex;flex-direction:column;gap:12px}
 @media(min-width:900px){.tafel .gross{border-bottom:0;border-right:1px solid var(--tusche)}}
 .tafel .betrag{font:700 6rem/.85 var(--display);font-variant-numeric:tabular-nums}
 .tafel .betrag .eur{font-size:.45em;margin-left:6px}
 .tafel ul{padding:var(--s4)}
-.tafel li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px dashed var(--haar)}
+.tafel li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px dashed var(--haar)}
 .tafel li:last-child{border-bottom:0}
-.tafel li span:last-child{font-family:var(--mono);white-space:nowrap}
+.tafel li>span:last-child{font-family:var(--mono);white-space:nowrap}
 .hinweis{margin-top:var(--s2);font:400 .8rem/1.5 var(--mono);color:var(--grau)}
 
 /* Fragen */
@@ -286,3 +286,61 @@ main>section+section{scroll-margin-top:96px}
   .kote.warte .wert::after{transform:none}
   .kote.setzt svg,.kote.setzt .wert::after,.kote.setzt .wert,.kote.setzt .was{transition:opacity 200ms ease}
 }
+
+/* ---------- Unterseiten im neuen Aufbau ---------- */
+.seite-neu main>section.hero{padding-top:var(--s6)}
+.blatt .ergebnis{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+figure.blatt{margin:0;padding:28px 28px 0}
+figure.blatt .sfeld{margin:18px -28px 0}
+.fakten dd.klein{font:400 .8rem/1.3 var(--sans);color:var(--grau);margin-top:4px}
+.infozeile{display:grid;border:1px solid var(--tusche);background:var(--blatt);margin-top:var(--s5)}
+@media(min-width:900px){.infozeile{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.infozeile div{padding:20px 24px;border-bottom:1px solid var(--tusche)}
+@media(min-width:900px){.infozeile div{border-bottom:0;border-right:1px solid var(--tusche)}}
+.infozeile div:last-child{border:0}
+.infozeile dd{margin-top:8px;color:var(--text2)}
+.anlass{display:grid;gap:0;border:1px solid var(--tusche);background:var(--blatt)}
+@media(min-width:700px){.anlass{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.anlass{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.anlass li{padding:28px 24px;border-bottom:1px solid var(--tusche);display:flex;flex-direction:column;gap:10px}
+@media(min-width:1000px){.anlass li{border-bottom:0;border-right:1px solid var(--tusche)}.anlass li:last-child{border-right:0}}
+@media(min-width:700px) and (max-width:999px){.anlass li:nth-child(odd){border-right:1px solid var(--tusche)}.anlass li:nth-last-child(-n+2){border-bottom:0}}
+@media(max-width:699px){.anlass li:last-child{border-bottom:0}}
+.anlass p{color:var(--text2)}
+.tafel li b{font-weight:600}
+@media(max-width:700px){figure.blatt{padding:14px 14px 0}figure.blatt .sfeld{margin:14px -14px 0}.fakten{flex-wrap:wrap;gap:var(--s3)}}
+/* Handy: Platz für die feste Bestell-Leiste */
+@media(max-width:999px){body:has(.mob-cta){padding-bottom:76px}}
+.kontaktwege{margin-top:0}
+
+/* ---------- Ich-bin-Zeile: nur am Handy, direkt unter dem Hero-Text ---------- */
+.ichbin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 var(--s4)}
+.ichbin .lbl{margin-right:4px}
+.ichbin a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--tusche);background:var(--blatt);text-decoration:none;font:500 .82rem/1 var(--mono);transition:background .2s var(--ease),color .2s var(--ease)}
+.ichbin a:active{background:var(--tusche);color:var(--papier)}
+@media(min-width:800px){.ichbin{display:none}}
+
+/* ---------- Rhythmus: Zeichentisch und blaue Fläche ---------- */
+.ab{--ab-bg:var(--papier)}
+.ab-tisch{--ab-bg:var(--blatt);background:var(--blatt);background-image:linear-gradient(rgb(var(--c-blue)/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--c-blue)/.05) 1px,transparent 1px);background-size:24px 24px;border-top:1px solid var(--tusche);border-bottom:1px solid var(--tusche)}
+.ab-tisch .pblatt{box-shadow:0 1px 0 rgb(0 0 0/.04),0 18px 36px -26px rgb(0 0 0/.35)}
+.ab-blau{--ab-bg:var(--blau-flaeche);background:var(--blau-flaeche);border-top:0}
+.ab-tisch+.ab-blau{border-top:0}
+.ab-blau+.ab{border-top:0}
+@media(min-width:900px){.schritt .zeit{background:var(--ab-bg)}}
+
+/* ---------- Unterschrift ---------- */
+.sig{font:400 2.6rem/1 'Nothing You Could Do',cursive;color:var(--blau);margin-top:var(--s3);transform:rotate(-4deg);transform-origin:left center;display:inline-block}
+
+/* ---------- Dunkelmodus: Pläne weniger grell ---------- */
+@media(prefers-color-scheme:dark){.cmp img,.pblatt .bild img,.blatt .ergebnis{filter:brightness(.88) contrast(1.02)}.pblatt .bild,.cmp,.blatt .ergebnis{background:#e3e5e8}}
+.ichbin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ichbin .lbl{grid-column:1/-1;margin:0 0 2px}
+.ichbin a{justify-content:center;padding:0 6px;font-size:.78rem}
+@media(min-width:800px){.ichbin{display:none}}
+
+/* ---------- Rahmen: nur Hauptelemente schwarz, Nebenelemente Haarlinie ---------- */
+.infozeile,.infozeile div,.anlass,.anlass li,.pblatt,.pblatt .bild,.fragen details{border-color:var(--haar)!important}
+.fragen{border-top-color:var(--haar)}
+.pblatt .fuss .nr{border-color:var(--haar)}
+.bx-tab .lbl{font-size:.72rem;letter-spacing:.06em}
