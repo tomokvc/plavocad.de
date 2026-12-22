@@ -5,7 +5,7 @@
   --blau:rgb(var(--c-blue)); --blau-tief:rgb(var(--c-bluedeep)); --blau-flaeche:rgb(var(--c-wash)); --nacht:rgb(var(--c-navy)); --rot:rgb(var(--c-warn));
   --display:'Barlow Condensed',Arial Narrow,sans-serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
-  --ease:cubic-bezier(.2,.7,.2,1); --breite:1240px; color-scheme:light;
+  --ease:cubic-bezier(0.23,1,0.32,1); --breite:1240px; color-scheme:light;
 }
 @media(prefers-color-scheme:dark){:root{--c-paper:22 27 34;--c-sheet:30 36 44;--c-ink:230 234 240;--c-ink2:194 201 211;--c-muted:151 161 174;--c-rule:57 65 76;--c-blue:120 156 255;--c-bluedeep:168 191 255;--c-wash:35 48 80;--c-navy:12 16 22;--c-warn:255 138 114;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
@@ -47,7 +47,8 @@ p,li{text-wrap:pretty}
 /* ---------- Kote als Abschnittsmarke ---------- */
 .kote{display:inline-flex;align-items:flex-end;gap:10px;font:500 .78rem/1 var(--mono);letter-spacing:.08em;color:var(--tusche)}
 .kote svg{width:22px;height:20px;flex:none}
-.kote .wert{padding-bottom:7px;border-bottom:1.5px solid var(--tusche);min-width:64px}
+.kote .wert{position:relative;padding-bottom:7px;min-width:64px}
+.kote .wert::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform-origin:left center}
 .kote .was{padding-bottom:7px;color:var(--grau);text-transform:uppercase;letter-spacing:.12em}
 
 /* ---------- Header ---------- */
@@ -71,7 +72,7 @@ p,li{text-wrap:pretty}
 /* ---------- Hero ---------- */
 .hero{padding:var(--s6) 0 var(--s7);position:relative}
 .hero-grid{display:grid;gap:var(--s5)}
-@media(min-width:1000px){.hero-grid{grid-template-columns:6fr 6fr;gap:var(--s6);align-items:center}}
+@media(min-width:1000px){.hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s6);align-items:center}}
 .hero .kote{margin-bottom:var(--s3)}
 .hero h1{margin-bottom:var(--s3)}
 .hero .lead{margin-bottom:var(--s4)}
@@ -108,15 +109,15 @@ p,li{text-wrap:pretty}
 
 /* ---------- Weiche: drei Zielgruppen ---------- */
 .weiche{display:grid;border:1px solid var(--tusche);background:var(--blatt);margin-top:var(--s6)}
-@media(min-width:800px){.weiche{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:800px){.weiche{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .weg{position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 26px 24px;text-decoration:none;border-bottom:1px solid var(--tusche);transition:background .25s var(--ease)}
 @media(min-width:800px){.weg{border-bottom:0;border-right:1px solid var(--tusche)}.weg:last-child{border-right:0}}
 .weg:last-child{border-bottom:0}
 .weg .preis{font:700 2.6rem/1 var(--display);margin-top:auto;padding-top:14px}
 .weg .preis small{font:400 .85rem var(--sans);color:var(--grau);margin-left:4px}
 .weg .pf{position:absolute;right:24px;top:24px;font-family:var(--mono);transition:transform .25s var(--ease),color .2s}
-.weg:hover{background:var(--blau-flaeche)}
-.weg:hover .pf{transform:translateX(4px);color:var(--blau)}
+@media(hover:hover) and (pointer:fine){.weg:hover{background:var(--blau-flaeche)}
+.weg:hover .pf{transform:translateX(4px);color:var(--blau)}}
 .weg p{color:var(--text2);font-size:.98rem;max-width:34ch}
 
 /* ---------- Abschnitte ---------- */
@@ -140,18 +141,18 @@ p,li{text-wrap:pretty}
 
 /* Plansatz */
 .plansatz{display:grid;gap:var(--s3)}
-@media(min-width:900px){.plansatz{grid-template-columns:repeat(3,1fr)}}
-.pblatt{text-decoration:none;background:var(--blatt);border:1px solid var(--tusche);display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.pblatt:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgb(0 0 0/.45)}
-.pblatt .bild{aspect-ratio:4/3;display:grid;place-items:center;padding:18px;border-bottom:1px solid var(--tusche)}
-.pblatt .bild img{max-height:100%;object-fit:contain}
+@media(min-width:900px){.plansatz{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pblatt{min-width:0;text-decoration:none;background:var(--blatt);border:1px solid var(--tusche);display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media(hover:hover) and (pointer:fine){.pblatt:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgb(0 0 0/.45)}}
+.pblatt .bild{aspect-ratio:4/3;display:block;overflow:hidden;padding:18px;border-bottom:1px solid var(--tusche)}
+.pblatt .bild img{width:100%;height:100%;min-width:0;object-fit:contain}
 .pblatt .fuss{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 16px}
 .pblatt .fuss b{font:700 1.15rem/1.1 var(--display);text-transform:uppercase}
 .pblatt .fuss .nr{grid-row:span 2;align-self:center;font:500 .8rem/1 var(--mono);border:1px solid var(--tusche);padding:6px 8px}
 
 /* Ablauf als Maßkette */
 .kette{position:relative;display:grid;gap:var(--s4);list-style:none;margin:0;padding:0}
-@media(min-width:900px){.kette{grid-template-columns:repeat(3,1fr);gap:0;padding-top:46px}
+@media(min-width:900px){.kette{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:46px}
   .kette::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:1px solid var(--blau);transform-origin:left;transform:scaleX(var(--k,1));transition:transform 1.1s var(--ease)}}
 .schritt{position:relative;padding-right:var(--s4)}
 @media(min-width:900px){.schritt::before{content:"";position:absolute;left:0;top:-31px;width:1px;height:12px;background:var(--blau);transform:skewX(-45deg)}
@@ -170,10 +171,10 @@ p,li{text-wrap:pretty}
 .reiter button:hover:not([aria-selected="true"]){background:var(--blau-flaeche)}
 .reiter button:focus-visible{outline:3px solid var(--blau);outline-offset:-3px}
 .tafel{display:grid;border:1px solid var(--tusche);background:var(--blatt)}
-@media(min-width:900px){.tafel{grid-template-columns:5fr 7fr}}
+@media(min-width:900px){.tafel{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .tafel .gross{padding:var(--s5) var(--s4);border-bottom:1px solid var(--tusche);display:flex;flex-direction:column;gap:12px}
 @media(min-width:900px){.tafel .gross{border-bottom:0;border-right:1px solid var(--tusche)}}
-.tafel .betrag{font:700 6rem/.85 var(--display)}
+.tafel .betrag{font:700 6rem/.85 var(--display);font-variant-numeric:tabular-nums}
 .tafel .betrag .eur{font-size:.45em;margin-left:6px}
 .tafel ul{padding:var(--s4)}
 .tafel li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px dashed var(--haar)}
@@ -196,7 +197,7 @@ p,li{text-wrap:pretty}
 .schluss .h-xl{color:#fff}
 .schluss .lead{color:#c4cad2}
 .schluss-grid{display:grid;gap:var(--s5);align-items:end}
-@media(min-width:900px){.schluss-grid{grid-template-columns:7fr 5fr}}
+@media(min-width:900px){.schluss-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 .schluss .btn{border-color:#fff}
 .schluss .btn:not(.btn-blau){background:transparent;color:#fff}
 .schluss .btn:not(.btn-blau):hover{background:#fff;color:#141a22}
@@ -204,7 +205,7 @@ p,li{text-wrap:pretty}
 /* Footer als Schriftfeld */
 .fuss{padding:var(--s6) 0 var(--s4)}
 .fuss-grid{display:grid;gap:var(--s4)}
-@media(min-width:900px){.fuss-grid{grid-template-columns:4fr 2fr 2fr 2fr}}
+@media(min-width:900px){.fuss-grid{grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr))}}
 .fuss h4{margin:0 0 12px}
 .fuss li{margin-bottom:6px;font-size:.95rem}
 .fuss a{text-decoration:none}.fuss a:hover{color:var(--blau)}
@@ -270,3 +271,18 @@ main>section+section{scroll-margin-top:96px}
 .unter main .grid>*{min-width:0}
 .unter main fieldset{min-width:0}
 .unter main .opt{min-width:0;overflow-wrap:anywhere}
+.pblatt .fuss{min-height:70px;align-content:center}
+
+/* ---------- Höhenkote setzt sich (einmal je Abschnitt, beim ersten Sichtkontakt) ---------- */
+.kote.warte svg{opacity:0;transform:translateY(-10px)}
+.kote.warte .wert::after{transform:scaleX(0)}
+.kote.warte .wert,.kote.warte .was{opacity:0}
+.kote.setzt svg{transition:transform 450ms var(--ease),opacity 200ms var(--ease)}
+.kote.setzt .wert::after{transition:transform 320ms var(--ease) 140ms}
+.kote.setzt .wert{transition:opacity 220ms var(--ease) 220ms}
+.kote.setzt .was{transition:opacity 220ms var(--ease) 300ms}
+@media(prefers-reduced-motion:reduce){
+  .kote.warte svg{transform:none}
+  .kote.warte .wert::after{transform:none}
+  .kote.setzt svg,.kote.setzt .wert::after,.kote.setzt .wert,.kote.setzt .was{transition:opacity 200ms ease}
+}
