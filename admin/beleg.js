@@ -282,7 +282,7 @@
       y = absatz(doc, t, L, y, W) + 1;
       absatz(doc, F.inhaber || F.name, L, y + 1, W);
       const hinweis = V.hinweis(F.mail || 'kontakt@plavocad.de');
-      absatz(doc, hinweis, L, 297 - 46, W, 6.4, 'pb');
+      absatz(doc, hinweis, L, 297 - 50, W, 6.4, 'pb');
       fuss(doc, { fuss: [[F.name, F.inhaber, F.strasse, [F.plz, F.ort].filter(Boolean).join(' ')].filter(Boolean), [F.tel, F.mail, F.web].filter(Boolean), []],
         objekt: k.firma || k.name || '–', titel: 'Anschreiben', nr: 'Blatt ' + String(i + 1).padStart(3, '0'), stand: datum }, 1, 1);
     });

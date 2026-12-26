@@ -19,7 +19,7 @@ var PC_STANDARD = {
     treppenhaus: 15,    // je Geschoss (Bestand)
     gemeinschaftskeller: 15 // je Haus (Bestand)
   },
-  aktion: { an: true, frei: 10, gesamt: 10, bis: '2027-01-31' },
+  aktion: { an: true, frei: 10, gesamt: 10, bis: '2027-03-31' },
   lieferung: { werktage: 2, express: 1, proMonat: 20, pauseAn: false, pauseBis: '', pauseText: '' }
 };
 
